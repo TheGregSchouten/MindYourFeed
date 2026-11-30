@@ -29,7 +29,10 @@
     - Engelse hulptekst "Provide your email address…" weggelaten (compact)
     - labels visueel verborgen (blijven voor schermlezers); placeholders tonen wat er moet
     - label "Opt-in" → "Toestemming" (alleen voor schermlezers)
-    - compacte opmaak: vanaf 768px voornaam + e-mail naast elkaar, vinkje + knop naast elkaar
+    - indeling (2026-11-30, naar voorbeeld eigenaar):
+        desktop (>=768px): foto links; rechts kop, tekst, vinkje; daaronder voornaam | e-mail | knop op één regel
+        mobiel (<768px): kaart met dunne rand; foto + kop naast elkaar, dan tekst, vinkje, velden onder elkaar, knop vol breed
+    - foto: mediabibliotheek ID 34047 'Kersttafel – Kerstmenu Special' (600x600, met srcset 300/450/600)
     - "privacy statement" is een link naar /privacy-statement/
     - autocomplete="off" → given-name / email, plus inputmode="email" (beter invullen op mobiel)
     - honeypot-veld (email_address_check) altijd verborgen, ook als sib-styles.css niet laadt
@@ -65,32 +68,73 @@
     border: 0;
   }
 
-  /* Blok: mint met ronde hoeken, compact */
+  /* Kaart: mobiel wit met dunne mintrand (zoals voorbeeld 3); desktop zonder kader (voorbeeld 1) */
   .myf-nieuwsbrief .sib-form { background: transparent; padding: 0; text-align: left; }
   .myf-nieuwsbrief .sib-form-container { padding: 0; }
   .myf-nieuwsbrief #sib-container {
     max-width: 100%;
-    background: var(--myf-mint);
-    border: 0;
-    border-radius: 24px;
-    padding: 18px 16px;
+    background: #fff;
+    border: 1px solid var(--myf-mint);
+    border-radius: 12px;
+    padding: 16px;
     text-align: left;
     direction: ltr;
   }
   .myf-nieuwsbrief #sib-form {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
+    grid-template-columns: 96px 1fr;
+    grid-template-areas:
+      "foto kop"
+      "intro intro"
+      "optin optin"
+      "voornaam voornaam"
+      "email email"
+      "knop knop";
+    gap: 10px 14px;
+    align-items: center;
   }
   .myf-nieuwsbrief #sib-form > div { padding: 0; min-width: 0; }
+  .myf-nieuwsbrief .myf-foto-rij { grid-area: foto; }
+  .myf-nieuwsbrief .myf-kop-rij { grid-area: kop; }
+  .myf-nieuwsbrief .myf-intro-rij { grid-area: intro; }
+  .myf-nieuwsbrief .myf-optin-rij { grid-area: optin; }
+  .myf-nieuwsbrief .myf-voornaam-rij { grid-area: voornaam; }
+  .myf-nieuwsbrief .myf-email-rij { grid-area: email; }
+  .myf-nieuwsbrief .myf-knop-rij { grid-area: knop; }
   .myf-nieuwsbrief .myf-verborgen { display: none; }
+
+  /* Foto */
+  .myf-nieuwsbrief .myf-foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--myf-petrol);
+  }
+
   @media (min-width: 768px) {
-    .myf-nieuwsbrief #sib-container { padding: 22px 26px; }
-    .myf-nieuwsbrief #sib-form { grid-template-columns: 1fr 1fr; gap: 10px 12px; }
-    .myf-nieuwsbrief .myf-kop-rij,
-    .myf-nieuwsbrief .myf-intro-rij { grid-column: 1 / -1; }
-    .myf-nieuwsbrief .myf-optin-rij { grid-column: 1 / 2; align-self: center; }
-    .myf-nieuwsbrief .myf-knop-rij { grid-column: 2 / 3; align-self: center; }
+    .myf-nieuwsbrief { max-width: 900px; }
+    .myf-nieuwsbrief #sib-container {
+      border: 0;
+      border-radius: 0;
+      padding: 8px 0;
+      background: transparent;
+    }
+    .myf-nieuwsbrief #sib-form {
+      grid-template-columns: 190px 1fr 1fr auto;
+      grid-template-areas:
+        "foto kop kop kop"
+        "foto intro intro intro"
+        "foto optin optin optin"
+        "foto voornaam email knop";
+      gap: 8px 12px;
+      column-gap: 12px;
+      align-items: center;
+    }
+    .myf-nieuwsbrief .myf-foto-rij { align-self: start; margin-right: 18px; }
+    .myf-nieuwsbrief .myf-knop-rij .sib-form-block__button { width: auto; white-space: nowrap; }
   }
 
   /* Kop */
@@ -300,6 +344,14 @@
       <div id="sib-container" class="sib-container--large sib-container--vertical">
         <form id="sib-form" method="POST" action="https://84fed552.sibforms.com/serve/MUIFABlrZAFslHN_pckaWMmbqEAdnUZwlTp50zrJAKNFvFNaejDdag-SgMQ6vFnLx49cRLGjHvLY_NUlyFhXeuZiIgZ09vBl-vJKA3m8iJnsc-BG7EbdtJ2NNymqJxMYvZ5kYsu2D5Bdge2URBtHQzsasMbGe0Fvmn0LklFfTctbOlbhFR-8mQXlUmqHNMh11c5QNnTkZbcZH9Mu" data-type="subscription">
 
+          <div class="myf-foto-rij">
+            <img class="myf-foto" src="https://www.mindyourfeed.nl/wp-content/uploads/2026/11/kersttafel-kerstmenu-special-300x300.jpg"
+                 srcset="https://www.mindyourfeed.nl/wp-content/uploads/2026/11/kersttafel-kerstmenu-special-300x300.jpg 300w, https://www.mindyourfeed.nl/wp-content/uploads/2026/11/kersttafel-kerstmenu-special-450x450.jpg 450w, https://www.mindyourfeed.nl/wp-content/uploads/2026/11/kersttafel-kerstmenu-special.jpg 600w"
+                 sizes="(min-width: 768px) 190px, 96px"
+                 width="600" height="600" loading="lazy" decoding="async"
+                 alt="Gedekte kersttafel met kiprollade in ham, geroosterde trostomaatjes, zalm uit de oven en groene asperges bij kaarslicht">
+          </div>
+
           <div class="myf-kop-rij">
             <div class="sib-form-block myf-kop">
               <p>Mindyourfeed Kerstrecepten</p>
@@ -310,6 +362,23 @@
             <div class="sib-form-block myf-intro">
               <div class="sib-text-form-block">
                 <p>Schrijf je in voor de nieuwsbrief en ontvang de Kerstmenu Special met 5 complete kerstmenu&#39;s.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="myf-optin-rij">
+            <div class="sib-optin sib-form-block" data-required="true">
+              <div class="form__entry entry_mcq">
+                <div class="form__label-row">
+                  <label class="entry__label myf-sr" for="OPT_IN" data-required="*">Toestemming</label>
+                  <div class="entry__choice">
+                    <label>
+                      <input type="checkbox" class="input_replaced" value="1" id="OPT_IN" name="OPT_IN" required />
+                      <span class="checkbox checkbox_tick_positive"></span><span class="myf-toestemming-tekst"><p>Ik wil de nieuwsbrief graag ontvangen en ga akkoord met het <a href="https://www.mindyourfeed.nl/privacy-statement/" target="_blank" rel="noopener">privacy statement</a>.</p></span>
+                    </label>
+                  </div>
+                </div>
+                <label class="entry__error entry__error--primary"></label>
               </div>
             </div>
           </div>
@@ -335,23 +404,6 @@
                   <label class="entry__label myf-sr" for="EMAIL" data-required="*">E-mailadres</label>
                   <div class="entry__field">
                     <input class="input" type="text" inputmode="email" id="EMAIL" name="EMAIL" autocomplete="email" value="" placeholder="E-mailadres" data-required="true" required />
-                  </div>
-                </div>
-                <label class="entry__error entry__error--primary"></label>
-              </div>
-            </div>
-          </div>
-
-          <div class="myf-optin-rij">
-            <div class="sib-optin sib-form-block" data-required="true">
-              <div class="form__entry entry_mcq">
-                <div class="form__label-row">
-                  <label class="entry__label myf-sr" for="OPT_IN" data-required="*">Toestemming</label>
-                  <div class="entry__choice">
-                    <label>
-                      <input type="checkbox" class="input_replaced" value="1" id="OPT_IN" name="OPT_IN" required />
-                      <span class="checkbox checkbox_tick_positive"></span><span class="myf-toestemming-tekst"><p>Ik wil de nieuwsbrief graag ontvangen en ga akkoord met het <a href="https://www.mindyourfeed.nl/privacy-statement/" target="_blank" rel="noopener">privacy statement</a>.</p></span>
-                    </label>
                   </div>
                 </div>
                 <label class="entry__error entry__error--primary"></label>
