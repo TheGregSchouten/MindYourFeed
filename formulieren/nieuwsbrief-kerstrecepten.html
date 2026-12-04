@@ -29,6 +29,7 @@
     - Engelse hulptekst "Provide your email address…" weggelaten (compact)
     - labels visueel verborgen (blijven voor schermlezers); placeholders tonen wat er moet
     - label "Opt-in" → "Toestemming" (alleen voor schermlezers)
+    - 2026-12-04: eenmalig opvallen bij in beeld komen: gloed om de kaart (2 zachte pulsen) en glans over de knop
     - 2026-12-04: binnenkomst via klein script (IntersectionObserver) i.p.v. scroll-timeline,
       want op mobiel maakt het thema de pagina tot eigen scrollcontainer en sloeg de animatie daar over
     - 2026-12-04: subtiele animaties (binnenkomst bij scrollen, knop, vinkje, focus, foto-zoom); uit bij 'minder beweging'
@@ -387,6 +388,17 @@
   /* ---------- Animaties (2026-12-04) ----------
      Alleen transform/opacity/box-shadow: geen verspringen van de pagina.
      Uit bij 'minder beweging' (prefers-reduced-motion). */
+  @keyframes myf-gloed {
+    0%   { box-shadow: 0 2px 10px rgba(22, 81, 95, 0.08), 0 0 0 0 rgba(56, 182, 172, 0); }
+    25%  { box-shadow: 0 2px 10px rgba(22, 81, 95, 0.08), 0 0 0 6px rgba(56, 182, 172, 0.28); }
+    50%  { box-shadow: 0 2px 10px rgba(22, 81, 95, 0.08), 0 0 0 0 rgba(56, 182, 172, 0); }
+    75%  { box-shadow: 0 2px 10px rgba(22, 81, 95, 0.08), 0 0 0 6px rgba(56, 182, 172, 0.2); }
+    100% { box-shadow: 0 2px 10px rgba(22, 81, 95, 0.08), 0 0 0 0 rgba(56, 182, 172, 0); }
+  }
+  @keyframes myf-glans {
+    from { transform: translateX(-120%) skewX(-20deg); }
+    to   { transform: translateX(260%) skewX(-20deg); }
+  }
   @keyframes myf-vinkje-pop {
     0%   { transform: rotate(45deg) scale(0); }
     60%  { transform: rotate(45deg) scale(1.25); }
@@ -403,6 +415,24 @@
     .myf-nieuwsbrief.myf-anim.myf-in #sib-form-container #sib-container {
       opacity: 1;
       transform: none;
+    }
+    /* 1b. Opvallen bij in beeld komen (eenmalig): gloed om de kaart en glans over de knop.
+           Het script zet .myf-aandacht zodra het formulier in beeld is. */
+    .myf-nieuwsbrief.myf-aandacht #sib-form-container #sib-container {
+      animation: myf-gloed 1.8s ease-in-out 0.6s 1 both;
+    }
+    .myf-nieuwsbrief #sib-form-container .sib-form-block__button { position: relative; overflow: hidden; }
+    .myf-nieuwsbrief.myf-aandacht #sib-form-container .sib-form-block__button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+      transform: translateX(-120%) skewX(-20deg);
+      animation: myf-glans 0.9s ease-in-out 1.1s 1 both;
+      pointer-events: none;
     }
     /* 2. Knop: omhoog met gloed bij hover, indrukken bij klik/tik */
     .myf-nieuwsbrief #sib-form-container .sib-form-block__button {
@@ -552,20 +582,23 @@
 </div>
 
 <script>
-/* Mind Your Feed – binnenkomst-animatie nieuwsbriefformulier (werkt op alle schermen).
-   Alleen formulieren die nog niet in beeld zijn worden verborgen en komen in beeld bij scrollen.
-   Geen effect bij 'minder beweging' of zonder IntersectionObserver. */
+/* Mind Your Feed – nieuwsbriefformulier: binnenkomst + eenmalig opvallen (werkt op alle schermen).
+   - Formulieren die nog niet in beeld zijn: verborgen (.myf-anim) en zacht in beeld bij scrollen (.myf-in)
+   - Elk formulier krijgt één keer .myf-aandacht zodra het in beeld is (gloed + glans op de knop)
+   Geen effect bij 'minder beweging' of zonder IntersectionObserver; het formulier blijft dan gewoon zichtbaar. */
 (function () {
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var io = new IntersectionObserver(function (items) {
     items.forEach(function (it) {
-      if (it.isIntersecting) { it.target.classList.add('myf-in'); io.unobserve(it.target); }
+      if (it.isIntersecting) {
+        it.target.classList.add('myf-in', 'myf-aandacht');
+        io.unobserve(it.target);
+      }
     });
-  }, { threshold: 0.2 });
+  }, { threshold: 0.35 });
   document.querySelectorAll('.myf-nieuwsbrief').forEach(function (el) {
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return; // al in beeld: niet verbergen
-    el.classList.add('myf-anim');
+    if (el.getBoundingClientRect().top >= window.innerHeight * 0.9) el.classList.add('myf-anim'); // nog niet in beeld
     io.observe(el);
   });
 })();
