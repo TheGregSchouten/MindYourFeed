@@ -13,6 +13,7 @@
 - [ ] Ontbrekende metadata aanvullen, te beginnen bij de pagina's en de best bezochte posts.
 
 ## Snelheid en mobiel (afspraken 3, 4 en 5)
+- [ ] WP Rocket 'JS-uitvoering uitstellen' vangt de allereerste klik op een pagina af: is een klik op het vinkje van het nieuwsbriefformulier de eerste actie, dan wordt het niet aangevinkt (ook al zo vóór de animaties). Na scrollen werkt het wel. Laag risico; eventueel oplossen.
 - [ ] Footer 'Instagram Feed' toont 'Error validating application' op elke pagina (Instagram-koppeling verlopen/ongeldig); koppeling vernieuwen of blok verwijderen.
 - [ ] `robots.txt` reageert traag (2–4 s, niet gecachet); nagaan of WP Rocket/nginx hem kan cachen.
 - [ ] Nulmeting (Home en 1 post gedaan, zie `METINGEN.md`) laadsnelheid (Lighthouse mobiel) van alle 35 pagina's en een steekproef van posts.
