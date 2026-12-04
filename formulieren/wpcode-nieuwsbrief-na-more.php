@@ -27,7 +27,7 @@ add_filter( 'the_content', 'myf_nieuwsbrief_na_more', 20 );
 function myf_nieuwsbrief_na_more( $content ) {
 
 	/* ---------- instellingen ---------- */
-	$shortcode          = '[VUL_HIER_DE_SHORTCODE_IN]';
+	$shortcode          = '[wpcode id="34017"]'; // WPCode-snippet met het kerstrecepten-formulier
 	$alleen_ids         = array( 33918 ); // TESTMODUS: alleen deze bericht-ID's (33918 = Aardappels uit de oven). array() = alle berichten
 	$terugval_na_alinea = 2;              // berichten zonder more-tag: na deze alinea; 0 = overslaan
 	/* ---------------------------------- */
