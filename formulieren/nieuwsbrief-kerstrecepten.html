@@ -29,6 +29,8 @@
     - Engelse hulptekst "Provide your email address…" weggelaten (compact)
     - labels visueel verborgen (blijven voor schermlezers); placeholders tonen wat er moet
     - label "Opt-in" → "Toestemming" (alleen voor schermlezers)
+    - 2026-12-04: binnenkomst via klein script (IntersectionObserver) i.p.v. scroll-timeline,
+      want op mobiel maakt het thema de pagina tot eigen scrollcontainer en sloeg de animatie daar over
     - 2026-12-04: subtiele animaties (binnenkomst bij scrollen, knop, vinkje, focus, foto-zoom); uit bij 'minder beweging'
     - 2026-12-04: kaart licht op (achtergrond #EEF7F6, mintrand, subtiele schaduw), naar voorbeeld eigenaar;
       teksten gelijkgetrokken met WPCode-snippet 34017 (kop, intro, knop)
@@ -385,23 +387,22 @@
   /* ---------- Animaties (2026-12-04) ----------
      Alleen transform/opacity/box-shadow: geen verspringen van de pagina.
      Uit bij 'minder beweging' (prefers-reduced-motion). */
-  @keyframes myf-binnenkomst {
-    from { opacity: 0; transform: translateY(28px) scale(0.98); }
-    to   { opacity: 1; transform: none; }
-  }
   @keyframes myf-vinkje-pop {
     0%   { transform: rotate(45deg) scale(0); }
     60%  { transform: rotate(45deg) scale(1.25); }
     100% { transform: rotate(45deg) scale(1); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    /* 1. Binnenkomst bij scrollen (scroll-gestuurd; browsers zonder ondersteuning tonen het formulier direct) */
-    @supports (animation-timeline: view()) {
-      .myf-nieuwsbrief #sib-form-container #sib-container {
-        animation: myf-binnenkomst linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 70%;
-      }
+    /* 1. Binnenkomst: het script onderaan zet .myf-anim op formulieren die nog onder de vouw staan
+          en .myf-in zodra ze in beeld komen. Zonder script blijft het formulier gewoon zichtbaar. */
+    .myf-nieuwsbrief.myf-anim #sib-form-container #sib-container {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .myf-nieuwsbrief.myf-anim.myf-in #sib-form-container #sib-container {
+      opacity: 1;
+      transform: none;
     }
     /* 2. Knop: omhoog met gloed bij hover, indrukken bij klik/tik */
     .myf-nieuwsbrief #sib-form-container .sib-form-block__button {
@@ -549,3 +550,23 @@
     </div>
   </div>
 </div>
+
+<script>
+/* Mind Your Feed – binnenkomst-animatie nieuwsbriefformulier (werkt op alle schermen).
+   Alleen formulieren die nog niet in beeld zijn worden verborgen en komen in beeld bij scrollen.
+   Geen effect bij 'minder beweging' of zonder IntersectionObserver. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (items) {
+    items.forEach(function (it) {
+      if (it.isIntersecting) { it.target.classList.add('myf-in'); io.unobserve(it.target); }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.myf-nieuwsbrief').forEach(function (el) {
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return; // al in beeld: niet verbergen
+    el.classList.add('myf-anim');
+    io.observe(el);
+  });
+})();
+</script>
