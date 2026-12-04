@@ -1,0 +1,342 @@
+<!--
+  Alleen het STIJLBLOK van het kerstrecepten-formulier (WPCode-snippet 34017).
+  Vervang in snippet 34017 alles van <style> tot en met </style> door onderstaand blok.
+  De teksten en de rest van het formulier blijven zoals ze zijn.
+  Versie 2026-12-04: kaart licht op (achtergrond #EEF7F6, mintrand, subtiele schaduw).
+-->
+<style>
+  /* Alle regels bevatten een ID (#sib-form-container), zodat ze winnen van
+     Brevo's sib-styles.css (o.a. #sib-container, #sib-form …) en van de inline
+     CSS van het footerformulier (#sib-container a, #sib-container input::placeholder). */
+  .myf-nieuwsbrief {
+    --myf-petrol-donker: #16515F;
+    --myf-petrol: #38B6AC;
+    --myf-petrol-hover: #2E9C93;
+    --myf-mint: #BFE2E1;
+    --myf-mint-licht: #EEF7F6;
+    --myf-tekst: #4D5053;
+    --myf-rood: #D02323;
+    --myf-groen: #1E7A4A;
+    --myf-rand: #9FCFCB;
+    container-type: inline-size;
+    container-name: myfnb;
+    max-width: 900px;
+    margin: 0 auto 24px;
+    font-family: "Open Sans", Arial, sans-serif;
+    color: var(--myf-tekst);
+    text-align: left;
+  }
+  .myf-nieuwsbrief .sib-form { background: transparent; padding: 0; margin: 0; text-align: left; font-family: inherit; }
+  .myf-nieuwsbrief #sib-form-container { padding: 0; max-width: none; }
+  .myf-nieuwsbrief #sib-form-container *, .myf-nieuwsbrief #sib-form-container *::before, .myf-nieuwsbrief #sib-form-container *::after { box-sizing: border-box; }
+  /* Brevo-standaarden neutraliseren: binnenruimte van blokken, inspringing en Roboto */
+  .myf-nieuwsbrief #sib-form-container #sib-container,
+  .myf-nieuwsbrief #sib-form-container .sib-form-block,
+  .myf-nieuwsbrief #sib-form-container .form__entry,
+  .myf-nieuwsbrief #sib-form-container .form__label-row,
+  .myf-nieuwsbrief #sib-form-container .entry__choice,
+  .myf-nieuwsbrief #sib-form-container .entry__choice label,
+  .myf-nieuwsbrief #sib-form-container .sib-text-form-block {
+    font-family: "Open Sans", Arial, sans-serif;
+    text-indent: 0;
+  }
+  .myf-nieuwsbrief #sib-form-container .sib-form-block,
+  .myf-nieuwsbrief #sib-form-container .form__entry,
+  .myf-nieuwsbrief #sib-form-container .form__label-row {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Alleen zichtbaar voor schermlezers */
+  .myf-nieuwsbrief #sib-form-container .myf-sr {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Kaart die oplicht: zachte mint-tint, mintrand en subtiele schaduw (alle breedtes) */
+  .myf-nieuwsbrief #sib-form-container #sib-container {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 18px;
+    background: var(--myf-mint-licht);
+    border: 1px solid var(--myf-mint);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(22, 81, 95, 0.08);
+    text-align: left;
+    direction: ltr;
+  }
+
+  /* Smal (mobiel en smalle kolommen): foto + kop naast elkaar, rest onder elkaar */
+  .myf-nieuwsbrief #sib-form-container #sib-form {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-areas:
+      "foto kop"
+      "intro intro"
+      "optin optin"
+      "voornaam voornaam"
+      "email email"
+      "knop knop";
+    gap: 10px 14px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+  .myf-nieuwsbrief #sib-form-container #sib-form > div { padding: 0; margin: 0; min-width: 0; }
+  .myf-nieuwsbrief #sib-form-container .myf-foto-rij { grid-area: foto; }
+  .myf-nieuwsbrief #sib-form-container .myf-kop-rij { grid-area: kop; }
+  .myf-nieuwsbrief #sib-form-container .myf-intro-rij { grid-area: intro; }
+  .myf-nieuwsbrief #sib-form-container .myf-optin-rij { grid-area: optin; }
+  .myf-nieuwsbrief #sib-form-container .myf-voornaam-rij { grid-area: voornaam; }
+  .myf-nieuwsbrief #sib-form-container .myf-email-rij { grid-area: email; }
+  .myf-nieuwsbrief #sib-form-container .myf-knop-rij { grid-area: knop; }
+  .myf-nieuwsbrief #sib-form-container .myf-verborgen { display: none; }
+
+  /* Breed (formulier zelf ≥ 600px): foto links, velden + knop op één regel */
+  @container myfnb (min-width: 600px) {
+    .myf-nieuwsbrief #sib-form-container #sib-container { padding: 22px 26px; }
+    .myf-nieuwsbrief #sib-form-container #sib-form {
+      grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr) auto;
+      grid-template-areas:
+        "foto kop kop kop"
+        "foto intro intro intro"
+        "foto optin optin optin"
+        "foto voornaam email knop";
+      gap: 8px 12px;
+    }
+    .myf-nieuwsbrief #sib-form-container .myf-foto-rij { align-self: start; margin-right: 10px; }
+    .myf-nieuwsbrief #sib-form-container .myf-knop-rij .sib-form-block__button { width: auto; padding: 0 18px; white-space: nowrap; }
+  }
+  @container myfnb (min-width: 820px) {
+    .myf-nieuwsbrief #sib-form-container #sib-form { grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr) auto; }
+  }
+
+  /* Foto */
+  .myf-nieuwsbrief #sib-form-container .myf-foto {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin: 0;
+    border-radius: 8px;
+    border: 2px solid var(--myf-petrol);
+  }
+
+  /* Kop */
+  .myf-nieuwsbrief #sib-form-container .myf-kop p {
+    margin: 0;
+    font-family: "Bebas Neue", "Open Sans", Arial, sans-serif;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: 0.064em;
+    text-transform: uppercase;
+    color: var(--myf-petrol-donker);
+    text-align: left;
+  }
+  @container myfnb (min-width: 600px) {
+    .myf-nieuwsbrief #sib-form-container .myf-kop p { font-size: 32px; }
+  }
+
+  /* Introtekst */
+  .myf-nieuwsbrief #sib-form-container .myf-intro p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--myf-petrol-donker);
+    text-align: left;
+  }
+
+  /* Invoervelden: 44px hoog */
+  .myf-nieuwsbrief #sib-form-container .entry__field {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    border: 1px solid var(--myf-rand);
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  .myf-nieuwsbrief #sib-form-container .entry__field:focus-within {
+    border-color: var(--myf-petrol);
+    box-shadow: 0 0 0 3px rgba(56, 182, 172, 0.25);
+  }
+  .myf-nieuwsbrief #sib-form-container .entry__field .input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    box-shadow: none;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 16px; /* 16px voorkomt inzoomen op iPhone */
+    line-height: 1.4;
+    color: var(--myf-tekst);
+    outline: none;
+  }
+  .myf-nieuwsbrief #sib-form-container .entry__field .input::placeholder {
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 16px;
+    color: #6F8285;
+    opacity: 1;
+    text-align: left;
+  }
+
+  /* Foutmelding per veld */
+  .myf-nieuwsbrief #sib-form-container .entry__error {
+    margin: 4px 0 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--myf-rood);
+    background: transparent;
+    border: 0;
+    text-align: left;
+  }
+  .myf-nieuwsbrief #sib-form-container .entry__error:empty { display: none; }
+  .myf-nieuwsbrief #sib-form-container .sib-form-block--error .entry__field,
+  .myf-nieuwsbrief #sib-form-container .entry_errored .entry__field { border-color: var(--myf-rood); }
+
+  /* Toestemming (checkbox) */
+  .myf-nieuwsbrief #sib-form-container .entry__choice { margin: 0; padding: 0; }
+  .myf-nieuwsbrief #sib-form-container .entry__choice label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+  .myf-nieuwsbrief #sib-form-container .entry__choice .input_replaced {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+  }
+  .myf-nieuwsbrief #sib-form-container .entry__choice .checkbox {
+    display: block;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    position: relative;
+    top: auto;
+    left: auto;
+    border: 2px solid var(--myf-petrol);
+    border-radius: 3px;
+    background: #fff;
+  }
+  .myf-nieuwsbrief #sib-form-container .entry__choice .checkbox::before { content: none; }
+  .myf-nieuwsbrief #sib-form-container .entry__choice .input_replaced:checked + .checkbox {
+    background: var(--myf-petrol);
+    border-color: var(--myf-petrol);
+  }
+  .myf-nieuwsbrief #sib-form-container .entry__choice .input_replaced:checked + .checkbox::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 7px;
+    height: 12px;
+    border: solid #fff;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+    background: none;
+  }
+  .myf-nieuwsbrief #sib-form-container .entry__choice .input_replaced:focus-visible + .checkbox {
+    box-shadow: 0 0 0 3px rgba(56, 182, 172, 0.35);
+  }
+  .myf-nieuwsbrief #sib-form-container .myf-toestemming-tekst { display: block; flex: 1 1 auto; }
+  .myf-nieuwsbrief #sib-form-container .myf-toestemming-tekst,
+  .myf-nieuwsbrief #sib-form-container .myf-toestemming-tekst p {
+    display: inline;
+    font-family: "Open Sans", Arial, sans-serif;
+    text-indent: 0;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--myf-tekst);
+    text-align: left;
+  }
+  .myf-nieuwsbrief #sib-form-container a,
+  .myf-nieuwsbrief #sib-form-container .myf-toestemming-tekst a {
+    color: var(--myf-petrol-donker);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .myf-nieuwsbrief #sib-form-container a:hover { color: var(--myf-petrol); }
+
+  /* Knop */
+  .myf-nieuwsbrief #sib-form-container .sib-form-block__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 3px;
+    background: var(--myf-petrol);
+    box-shadow: none;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .myf-nieuwsbrief #sib-form-container .sib-form-block__button:hover { background: var(--myf-petrol-hover); color: #fff; }
+  .myf-nieuwsbrief #sib-form-container .sib-form-block__button:focus-visible {
+    outline: 3px solid var(--myf-petrol-donker);
+    outline-offset: 2px;
+  }
+  .myf-nieuwsbrief #sib-form-container .sib-form-block__button svg { width: 18px; height: 18px; fill: currentColor; }
+  .myf-nieuwsbrief #sib-form-container .sib-hide-loader-icon { display: none; }
+
+  /* Meldingen na verzenden (Brevo toont ze zelf) */
+  .myf-nieuwsbrief #sib-form-container .sib-form-message-panel {
+    display: none;
+    max-width: 100%;
+    margin: 0 0 10px;
+    padding: 10px 14px;
+    border: 1px solid;
+    border-radius: 12px;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    text-align: left;
+  }
+  .myf-nieuwsbrief #sib-form-container .sib-form-message-panel--active { display: block; }
+  .myf-nieuwsbrief #sib-form-container #error-message { color: #7A1414; background: #FDECEC; border-color: var(--myf-rood); }
+  .myf-nieuwsbrief #sib-form-container #success-message { color: var(--myf-groen); background: #E6F6F4; border-color: var(--myf-petrol); }
+  .myf-nieuwsbrief #sib-form-container .sib-form-message-panel__text { display: flex; align-items: flex-start; gap: 10px; }
+  .myf-nieuwsbrief #sib-form-container .sib-notification__icon { flex: 0 0 20px; width: 20px; height: 20px; fill: currentColor; margin-top: 2px; }
+
+  /* Spamval (honeypot) altijd verborgen */
+  .myf-nieuwsbrief #sib-form-container .input--hidden { display: none !important; }
+</style>

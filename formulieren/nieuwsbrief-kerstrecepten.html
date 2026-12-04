@@ -29,6 +29,8 @@
     - Engelse hulptekst "Provide your email address…" weggelaten (compact)
     - labels visueel verborgen (blijven voor schermlezers); placeholders tonen wat er moet
     - label "Opt-in" → "Toestemming" (alleen voor schermlezers)
+    - 2026-12-04: kaart licht op (achtergrond #EEF7F6, mintrand, subtiele schaduw), naar voorbeeld eigenaar;
+      teksten gelijkgetrokken met WPCode-snippet 34017 (kop, intro, knop)
     - indeling (2026-11-30, naar voorbeeld eigenaar):
         breed (formulier zelf >= 600px; foto 110px, vanaf 820px 170px): foto links; rechts kop, tekst, vinkje; daaronder voornaam | e-mail | knop op één regel
         smal (< 600px, o.a. mobiel): foto + kop naast elkaar, dan tekst, vinkje, velden onder elkaar, knop vol breed
@@ -52,6 +54,7 @@
     --myf-petrol: #38B6AC;
     --myf-petrol-hover: #2E9C93;
     --myf-mint: #BFE2E1;
+    --myf-mint-licht: #EEF7F6;
     --myf-tekst: #4D5053;
     --myf-rood: #D02323;
     --myf-groen: #1E7A4A;
@@ -98,16 +101,17 @@
     border: 0;
   }
 
-  /* Kaart met rand rondom (alle breedtes) */
+  /* Kaart die oplicht: zachte mint-tint, mintrand en subtiele schaduw (alle breedtes) */
   .myf-nieuwsbrief #sib-form-container #sib-container {
     display: block;
     width: 100%;
     max-width: 100%;
     margin: 0;
-    padding: 16px;
-    background: #fff;
-    border: 1px solid var(--myf-rand);
+    padding: 18px;
+    background: var(--myf-mint-licht);
+    border: 1px solid var(--myf-mint);
     border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(22, 81, 95, 0.08);
     text-align: left;
     direction: ltr;
   }
@@ -140,7 +144,7 @@
 
   /* Breed (formulier zelf ≥ 600px): foto links, velden + knop op één regel */
   @container myfnb (min-width: 600px) {
-    .myf-nieuwsbrief #sib-form-container #sib-container { padding: 20px 24px; }
+    .myf-nieuwsbrief #sib-form-container #sib-container { padding: 22px 26px; }
     .myf-nieuwsbrief #sib-form-container #sib-form {
       grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr) auto;
       grid-template-areas:
@@ -415,14 +419,14 @@
 
           <div class="myf-kop-rij">
             <div class="sib-form-block myf-kop">
-              <p>Mindyourfeed Kerstrecepten</p>
+              <p>5 kerstmenu’s in je mailbox</p>
             </div>
           </div>
 
           <div class="myf-intro-rij">
             <div class="sib-form-block myf-intro">
               <div class="sib-text-form-block">
-                <p>Schrijf je in voor de nieuwsbrief en ontvang de Kerstmenu Special met 5 complete kerstmenu&#39;s.</p>
+                <p>Van Italiaans tot vegetarisch, en een kerstborrel zonder gedoe. Schrijf je in en ik stuur je mijn 5 kerstmenu’s, met alle recepten erbij.</p>
               </div>
             </div>
           </div>
@@ -482,7 +486,7 @@
                 <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" aria-hidden="true">
                   <path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z" />
                 </svg>
-                Inschrijven
+                Stuur mij de menu’s
               </button>
             </div>
           </div>
